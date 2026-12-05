@@ -1,0 +1,70 @@
+---
+import { withBase } from "../utils/url";
+import { ArrowUpRight, Download, MapPin } from "@lucide/astro";
+import { profile } from "../data/site";
+
+---
+
+<section id="top" class="relative overflow-hidden">
+  <!-- Soft glow behind the hero -->
+  <div
+    class="pointer-events-none absolute -top-40 left-1/2 size-[42rem] -translate-x-1/2 rounded-full bg-accent-strong/20 blur-[120px]"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div
+    class="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pt-36 pb-24 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:pt-44"
+  >
+    <div>
+      <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-xs text-muted">
+        <MapPin class="size-3.5 text-accent" />
+        {profile.location}
+      </p>
+
+      <h1
+        class="font-display text-5xl leading-[1.05] font-semibold tracking-tight text-white sm:text-6xl lg:text-7xl"
+      >
+        Python &amp; <span class="text-accent">Odoo</span> Developer
+      </h1>
+
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+        I build and customise Odoo systems and Python web applications that help businesses run
+        smoother, from custom modules and integrations to full-stack Django and Flask apps.
+      </p>
+
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="#projects" class="btn-primary">
+          View my work <ArrowUpRight class="size-4" />
+        </a>
+        <a href={withBase(profile.cv)} class="btn-ghost" target="_blank" rel="noopener">
+          Download CV <Download class="size-4" />
+        </a>
+      </div>
+    </div>
+
+    <!-- A small Odoo model as the hero "image" -->
+    <div class="card overflow-hidden font-mono text-[11px] leading-5 sm:text-[13px] sm:leading-6 shadow-2xl shadow-accent-strong/10">
+      <div class="flex items-center gap-2 border-b border-line px-4 py-3">
+        <span class="size-3 rounded-full bg-[#ff5f57]"></span>
+        <span class="size-3 rounded-full bg-[#febc2e]"></span>
+        <span class="size-3 rounded-full bg-[#28c840]"></span>
+        <span class="ml-3 text-xs text-muted">models/project.py</span>
+      </div>
+      <pre class="overflow-x-auto p-5 text-text"><code><span class="text-accent">from</span> odoo <span class="text-accent">import</span> models, fields
+
+
+<span class="text-accent">class</span> <span class="text-sky-300">PortfolioProject</span>(models.Model):
+    _name = <span class="text-emerald-300">"portfolio.project"</span>
+    _description = <span class="text-emerald-300">"Things I build"</span>
+
+    name = fields.Char(required=<span class="text-amber-300">True</span>)
+    stack = fields.Selection([
+        (<span class="text-emerald-300">"odoo"</span>, <span class="text-emerald-300">"Odoo"</span>),
+        (<span class="text-emerald-300">"django"</span>, <span class="text-emerald-300">"Django"</span>),
+        (<span class="text-emerald-300">"flask"</span>, <span class="text-emerald-300">"Flask"</span>),
+    ])
+    team_trained = fields.Boolean(default=<span class="text-amber-300">True</span>)</code></pre>
+    </div>
+  </div>
+</section>

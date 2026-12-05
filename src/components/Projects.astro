@@ -1,0 +1,13 @@
+---
+import ProjectCard from "./ProjectCard.astro";
+import { projects } from "../data/site";
+---
+
+<section id="projects" class="section reveal">
+  <p class="eyebrow">Projects</p>
+  <h2 class="heading">Selected work</h2>
+
+  <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    {projects.map((project) => <ProjectCard {...project} />)}
+  </div>
+</section>

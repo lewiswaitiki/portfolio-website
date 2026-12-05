@@ -1,0 +1,28 @@
+---
+import BrandIcon from "./BrandIcon.astro";
+import { withBase } from "../utils/url";
+import { techStack } from "../data/site";
+---
+
+<section id="stack" class="section reveal">
+  <p class="eyebrow">Tech stack</p>
+  <h2 class="heading">Tools I work with</h2>
+
+  <ul class="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+    {
+      techStack.map((tech) => (
+        <li class="card flex flex-col items-center gap-3 px-4 py-6 transition hover:border-accent/50">
+          {/* Light tile so dark logos (Flask, Django) stay visible */}
+          <div class="flex size-14 items-center justify-center rounded-xl bg-white p-2.5">
+            {tech.icon ? (
+              <img src={withBase(tech.icon)} alt="" width="36" height="36" loading="lazy" class="size-9" />
+            ) : (
+              <BrandIcon name="odoo" colored class="size-9" />
+            )}
+          </div>
+          <span class="text-sm font-medium text-text">{tech.name}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>

@@ -1,0 +1,32 @@
+---
+// Brand logos (GitHub, WhatsApp...) from the Simple Icons set.
+// Usage: <BrandIcon name="github" class="size-5" />
+import { siGithub, siInstagram, siOdoo, siWhatsapp } from "simple-icons";
+
+const brands = {
+  github: siGithub,
+  instagram: siInstagram,
+  odoo: siOdoo,
+  whatsapp: siWhatsapp,
+};
+
+interface Props {
+  name: keyof typeof brands;
+  class?: string;
+  // Use the brand's own colour instead of the current text colour
+  colored?: boolean;
+}
+
+const { name, class: className, colored = false } = Astro.props;
+const icon = brands[name];
+---
+
+<svg
+  role="img"
+  viewBox="0 0 24 24"
+  fill={colored ? `#${icon.hex}` : "currentColor"}
+  class={className}
+  aria-hidden="true"
+>
+  <path d={icon.path}></path>
+</svg>

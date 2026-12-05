@@ -1,0 +1,33 @@
+---
+import { withBase } from "../utils/url";
+import { about } from "../data/site";
+
+---
+
+<section id="about" class="section reveal">
+  <div class="grid items-center gap-12 md:grid-cols-[2fr_3fr]">
+    <div class="relative mx-auto w-full max-w-sm">
+      <div
+        class="absolute -inset-3 rounded-3xl bg-gradient-to-br from-accent/30 to-transparent blur-xl"
+        aria-hidden="true"
+      >
+      </div>
+      <img
+        src={withBase("images/lewis-waitiki.webp")}
+        alt="Lewis Waitiki at his graduation"
+        width="640"
+        height="640"
+        loading="lazy"
+        class="relative aspect-[4/5] w-full rounded-3xl border border-line object-cover object-top"
+      />
+    </div>
+
+    <div>
+      <p class="eyebrow">About me</p>
+      <h2 class="heading">Business systems that people actually use</h2>
+      <div class="mt-6 space-y-4 leading-relaxed text-muted">
+        {about.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+  </div>
+</section>

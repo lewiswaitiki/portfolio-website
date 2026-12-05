@@ -1,0 +1,52 @@
+---
+import { withBase } from "../utils/url";
+// One project card. Projects.astro uses it once per project in site.ts.
+import { ArrowUpRight } from "@lucide/astro";
+import BrandIcon from "./BrandIcon.astro";
+
+interface Props {
+  title: string;
+  image: string;
+  description: string;
+  tags: string[];
+  code: string;
+  demo?: string;
+}
+
+const { title, image, description, tags, code, demo } = Astro.props;
+---
+
+<article class="card group flex flex-col overflow-hidden transition hover:border-accent/50">
+  <div class="overflow-hidden border-b border-line bg-ink">
+    <img
+      src={withBase(image)}
+      alt={`Screenshot of ${title}`}
+      width="1200"
+      height="675"
+      loading="lazy"
+      class="aspect-video w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+    />
+  </div>
+
+  <div class="flex flex-1 flex-col p-6">
+    <h3 class="font-display text-xl font-semibold text-white">{title}</h3>
+    <p class="mt-3 flex-1 leading-relaxed text-muted">{description}</p>
+
+    <ul class="mt-5 flex flex-wrap gap-2">
+      {tags.map((tag) => <li class="tag">{tag}</li>)}
+    </ul>
+
+    <div class="mt-6 flex gap-5 text-sm font-medium">
+      <a href={code} target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-text hover:text-accent">
+        <BrandIcon name="github" class="size-4" /> Code
+      </a>
+      {
+        demo && (
+          <a href={demo} target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-text hover:text-accent">
+            Live demo <ArrowUpRight class="size-4" />
+          </a>
+        )
+      }
+    </div>
+  </div>
+</article>

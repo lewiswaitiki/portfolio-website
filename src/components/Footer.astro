@@ -1,0 +1,40 @@
+---
+import BrandIcon from "./BrandIcon.astro";
+import { profile } from "../data/site";
+
+const socials = [
+  { name: "github", href: profile.github, label: "GitHub" },
+  { name: "whatsapp", href: profile.whatsapp, label: "WhatsApp" },
+  { name: "instagram", href: profile.instagram, label: "Instagram" },
+] as const;
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line">
+  <div
+    class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm text-muted sm:flex-row sm:px-8"
+  >
+    <p>&copy; {year} {profile.name}. Built with Astro &amp; Tailwind.</p>
+    <ul class="flex gap-5">
+      {
+        socials.map((social) => (
+          <li>
+            <a href={social.href} target="_blank" rel="noopener" aria-label={social.label} class="hover:text-accent">
+              <BrandIcon name={social.name} class="size-5" />
+            </a>
+          </li>
+        ))
+      }
+      {
+        profile.linkedin && (
+          <li>
+            <a href={profile.linkedin} target="_blank" rel="noopener" class="hover:text-accent">
+              LinkedIn
+            </a>
+          </li>
+        )
+      }
+    </ul>
+  </div>
+</footer>

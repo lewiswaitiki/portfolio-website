@@ -1,0 +1,95 @@
+/* Self-hosted fonts (no Google Fonts request) */
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
+
+@import "tailwindcss";
+
+/*
+  Design tokens. Tailwind turns each of these into utility classes,
+  e.g. --color-accent gives you `text-accent`, `bg-accent`, `border-accent`.
+*/
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #0b0d12;        /* page background */
+  --color-surface: #12151c;    /* cards */
+  --color-line: #232836;       /* borders */
+  --color-muted: #8b93a7;      /* secondary text */
+  --color-text: #e8eaf0;       /* main text */
+  --color-accent: #a78bfa;     /* the one strong colour */
+  --color-accent-strong: #8b5cf6;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Leave room for the sticky header when jumping to #sections */
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-ink font-sans text-text antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent text-ink;
+  }
+}
+
+/* Reusable pieces, so the same classes aren't repeated in every component */
+@layer components {
+  .section {
+    @apply mx-auto max-w-6xl px-5 py-24 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply mb-3 font-display text-sm font-medium tracking-widest text-accent uppercase;
+  }
+
+  .heading {
+    @apply font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-surface;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition bg-accent text-ink hover:bg-white;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition border border-line text-text hover:border-accent hover:text-accent;
+  }
+
+  .tag {
+    @apply rounded-full border border-line px-3 py-1 text-xs font-medium text-muted;
+  }
+}
+
+/* Fade sections in as they scroll into view (see Layout.astro) */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respect people who turn off animations in their OS settings */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
