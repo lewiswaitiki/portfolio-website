@@ -271,6 +271,7 @@ header.scrolled {
 
 .about-image img {
   max-width: 100%;
+  height: auto;
   border-radius: var(--radius);
   box-shadow: var(--shadow-lg);
 }
@@ -307,7 +308,7 @@ header.scrolled {
 
 .services-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 30px;
 }
 
@@ -405,6 +406,14 @@ header.scrolled {
   object-fit: contain;
 }
 
+/* Odoo has no icon in the devicon set, so it uses a Font Awesome icon */
+.tech-icon-fa {
+  font-size: 48px;
+  line-height: 60px;
+  text-align: center;
+  color: #714b67; /* Odoo's purple */
+}
+
 /* Contact Section */
 #contact {
   background-color: white;
@@ -476,6 +485,26 @@ header.scrolled {
 textarea.form-control {
   min-height: 150px;
   resize: vertical;
+}
+
+/* Message shown under the contact form after sending */
+.form-status {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.form-status.success {
+  color: var(--success);
+}
+
+.form-status.error {
+  color: #dc2626;
+}
+
+button[type="submit"]:disabled {
+  opacity: 0.7;
+  cursor: wait;
 }
 
 /* Footer */
@@ -662,4 +691,4 @@ footer {
   .contact-form {
     padding: 25px;
   }
-}
+}

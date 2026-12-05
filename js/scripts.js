@@ -49,28 +49,69 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   // Form submission
+  // Messages are delivered to my inbox by FormSubmit (https://formsubmit.co),
+  // a free service, so this static site needs no backend of its own.
+  const FORM_ENDPOINT = "https://formsubmit.co/ajax/lewiswaitiki9@gmail.com";
+
   const contactForm = document.getElementById("contactForm");
-  contactForm.addEventListener("submit", function (e) {
+  const formStatus = document.getElementById("formStatus");
+  const submitButton = contactForm.querySelector("button[type='submit']");
+
+  function showStatus(text, type) {
+    formStatus.textContent = text;
+    formStatus.className = `form-status ${type}`;
+  }
+
+  contactForm.addEventListener("submit", async function (e) {
     e.preventDefault();
 
-    // Get form values
-    const name = document.getElementById("name").value;
-    const email = document.getElementById("email").value;
-    const subject = document.getElementById("subject").value;
-    const message = document.getElementById("message").value;
+    const data = Object.fromEntries(new FormData(contactForm));
+    const name = data.name.trim();
 
-    // Simple validation
-    if (!name || !email || !subject || !message) {
-      alert("Please fill in all fields");
+    // Simple validation (the browser also checks "required" fields)
+    if (!name || !data.email.trim() || !data.subject.trim() || !data.message.trim()) {
+      showStatus("Please fill in all fields.", "error");
       return;
     }
 
-    // Here you would normally send the form data to a server
-    // For now, we'll just show a success message
-    alert(
-      `Thank you, ${name}! Your message has been sent. I'll get back to you soon.`
-    );
-    contactForm.reset();
+    // Subject line of the email that lands in my inbox
+    data._subject = `Portfolio: ${data.subject}`;
+    data._template = "table";
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
+    showStatus("", "");
+
+    try {
+      const response = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+      const result = await response.json();
+
+      if (!response.ok || String(result.success) !== "true") {
+        throw new Error(result.message || "Request failed");
+      }
+
+      showStatus(
+        `Thank you, ${name}! Your message has been sent. I'll get back to you soon.`,
+        "success"
+      );
+      contactForm.reset();
+    } catch (error) {
+      console.error("Contact form error:", error);
+      showStatus(
+        "Sorry, your message couldn't be sent. Please email me at lewiswaitiki9@gmail.com or reach me on WhatsApp.",
+        "error"
+      );
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = "Send Message";
+    }
   });
 
   // Fade-in animation on scroll
