@@ -12,7 +12,7 @@ export const profile = {
   github: "https://github.com/lewiswaitiki",
   instagram: "https://www.instagram.com/lewis_waitiki/",
   // Add your LinkedIn URL here and it will appear in the contact section
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/lewis-mathenge-b61765315",
   cv: "cv/lewis Resume.pdf",
 };
 
